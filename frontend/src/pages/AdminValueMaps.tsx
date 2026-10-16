@@ -11,7 +11,7 @@ import { PageLayout } from '../components/PageLayout';
 import { PAGE_ICONS } from '../lib/pageIcons';
 import styles from './AdminValueMaps.module.css';
 
-type Field = 'tags';
+type Field = 'tags' | 'publishers';
 
 type NewValues = 'rules' | 'known' | 'off';
 
@@ -40,6 +40,7 @@ interface RunResponse {
 
 const FIELDS: { id: Field; label: string }[] = [
   { id: 'tags', label: 'Tags' },
+  { id: 'publishers', label: 'Publishers' },
 ];
 
 const NEW_VALUES: { id: NewValues; label: string; hint: string }[] = [
