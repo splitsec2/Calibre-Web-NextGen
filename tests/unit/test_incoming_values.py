@@ -17,7 +17,7 @@ from cps.services import change_sets as cs
 from cps.services import incoming_values as iv
 from cps.services import value_map as vm
 from tests.unit.test_metadata_autofetch_safety import _Book, _FakeCDB, _meta, _patch_settings
-from tests.unit.value_map_world import app, app_db, call, library  # noqa: F401
+from tests.unit.value_map_world import app_db, call, library  # noqa: F401
 
 pytestmark = pytest.mark.unit
 

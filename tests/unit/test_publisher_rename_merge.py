@@ -14,7 +14,6 @@ from sqlalchemy.orm import sessionmaker
 
 from cps import db
 import cps.api.browse as browse
-from tests.unit.value_map_world import app  # noqa: F401  (the shared Flask app, #2546)
 
 pytestmark = pytest.mark.unit
 
@@ -54,28 +53,28 @@ def _publisher(session, name):
     return session.query(db.Publishers).filter_by(name=name).one()
 
 
-def _call(session, app, publisher_id, payload):
+def _call(session, babel_request_app, publisher_id, payload):
     with (patch.object(browse.calibre_db, "session", session),
           patch.object(browse, "current_user", _editor()),
           patch.object(browse, "metadata_db_write_lock"),
           patch.object(browse.helper, "log_metadata_change") as logged):
-        with app.test_request_context(json=payload, method="POST"):
+        with babel_request_app.test_request_context(json=payload, method="POST"):
             response = browse.rename_publisher.__wrapped__(publisher_id)
     return response, logged
 
 
-def test_collision_reports_the_conflicting_publisher(session, app):
+def test_collision_reports_the_conflicting_publisher(session, babel_request_app):
     variant = _publisher(session, "Zebra Books")
-    (body, status), _ = _call(session, app, variant.id, {"name": "Zebra"})
+    (body, status), _ = _call(session, babel_request_app, variant.id, {"name": "Zebra"})
     assert status == 409
     conflict = body.get_json()["error"]["conflict"]
     assert conflict["name"] == "Zebra" and conflict["count"] == 1
     assert _publisher(session, "Zebra Books")  # nothing moved
 
 
-def test_merge_moves_every_book_and_drops_the_variant(session, app):
+def test_merge_moves_every_book_and_drops_the_variant(session, babel_request_app):
     variant = _publisher(session, "Zebra Books")
-    response, logged = _call(session, app, variant.id, {"name": "Zebra", "merge": True})
+    response, logged = _call(session, babel_request_app, variant.id, {"name": "Zebra", "merge": True})
     assert response.get_json()["merged"] is True and response.get_json()["books"] == 2
     session.expire_all()
     assert session.query(db.Publishers).filter_by(name="Zebra Books").count() == 0
@@ -83,9 +82,9 @@ def test_merge_moves_every_book_and_drops_the_variant(session, app):
     assert logged.call_count == 2
 
 
-def test_plain_rename_keeps_the_sort_in_step(session, app):
+def test_plain_rename_keeps_the_sort_in_step(session, babel_request_app):
     other = _publisher(session, "Kensington Publishing Corp.")
-    response, _ = _call(session, app, other.id, {"name": "Kensington"})
+    response, _ = _call(session, babel_request_app, other.id, {"name": "Kensington"})
     assert response.get_json() == {"id": other.id, "name": "Kensington"}
     session.expire_all()
     assert _publisher(session, "Kensington").sort == "Kensington"
