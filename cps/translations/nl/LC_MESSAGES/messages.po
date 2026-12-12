@@ -20917,6 +20917,182 @@ msgstr "Teamdomein van Cloudflare Access"
 msgid "Set both to check the signed Cloudflare Access token on every header login; the header must match the email in that token. Leave both empty to trust the header as before. A wrong AUD tag refuses every header login, so keep an admin account with a local password."
 msgstr "Vul beide in om het ondertekende Cloudflare Access-token bij elke header-login te controleren; de header moet overeenkomen met het e-mailadres in dat token. Laat beide leeg om de header te vertrouwen zoals voorheen. Een onjuiste AUD-tag weigert elke header-login, houd dus een beheerdersaccount met een lokaal wachtwoord."
 
+#: cps/spa_strings.py
+msgid "(and {n} rules that pointed at it)"
+msgstr "(en {n} regels die ernaar verwezen)"
+
+#: cps/spa_strings.py
+msgid "A rename, merge or delete on the Tags page, or a rename or merge on the Publishers page, adds a rule here only when “Also add a rule” is ticked. Every edit made there is listed in History, where it can be undone."
+msgstr "Een hernoeming, samenvoeging of verwijdering op de pagina Labels, of een hernoeming of samenvoeging op de pagina Uitgevers, voegt hier alleen een regel toe als “Ook een regel toevoegen” is aangevinkt. Elke wijziging die daar wordt gemaakt staat in de Geschiedenis, waar je haar ongedaan kunt maken."
+
+#: cps/spa_strings.py
+msgid "Also add a rule in Metadata clean-up"
+msgstr "Ook een regel toevoegen bij Metadata opschonen"
+
+#: cps/spa_strings.py
+msgid "Apply these rules to new books"
+msgstr "Pas deze regels toe op nieuwe boeken"
+
+#: cps/spa_strings.py
+msgid "Approve {n} shown"
+msgstr "Keur de {n} getoonde goed"
+
+#: cps/spa_strings.py
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+#: cps/spa_strings.py
+msgid "Approved values"
+msgstr "Goedgekeurde waarden"
+
+#: cps/spa_strings.py
+msgid "Approved {n} values."
+msgstr "{n} waarden goedgekeurd."
+
+#: cps/spa_strings.py
+msgid "At import"
+msgstr "Bij importeren"
+
+#: cps/spa_strings.py
+msgid "Clean-up run"
+msgstr "Opschoonactie"
+
+#: cps/spa_strings.py
+msgid "Could not rename publisher"
+msgstr "Kan uitgever niet hernoemen"
+
+#: cps/spa_strings.py
+msgid "Enter a valid publisher name"
+msgstr "Voer een geldige uitgeversnaam in"
+
+#: cps/spa_strings.py
+msgid "Every value is approved or has a rule."
+msgstr "Elke waarde is goedgekeurd of heeft een regel."
+
+#: cps/spa_strings.py
+msgid "New books"
+msgstr "Nieuwe boeken"
+
+#: cps/spa_strings.py
+msgid "New books: off. New books keep their tags and publisher as they arrive."
+msgstr "Nieuwe boeken: uit. Nieuwe boeken behouden hun labels en uitgever zoals ze binnenkomen."
+
+#: cps/spa_strings.py
+msgid "New books: on. The rules are applied to each new book at import and to fetched metadata."
+msgstr "Nieuwe boeken: aan. De regels worden bij het importeren op elk nieuw boek toegepast en op opgehaalde metadata."
+
+#: cps/spa_strings.py
+msgid "Not approved"
+msgstr "Niet goedgekeurd"
+
+#: cps/spa_strings.py
+msgid "Off: new books keep their values as they arrive. The rules only change books when you apply them here."
+msgstr "Uit: nieuwe boeken behouden hun waarden zoals ze binnenkomen. De regels wijzigen boeken alleen wanneer je ze hier toepast."
+
+#: cps/spa_strings.py
+msgid "Off: values with no rule are kept as they are."
+msgstr "Uit: waarden zonder regel blijven zoals ze zijn."
+
+#: cps/spa_strings.py
+msgid "On: a value that is not approved and has no rule is dropped. A value is approved when you approve it below or a rule maps to it."
+msgstr "Aan: een waarde die niet is goedgekeurd en geen regel heeft, wordt verwijderd. Een waarde is goedgekeurd als je haar hieronder goedkeurt of een regel ernaar verwijst."
+
+#: cps/spa_strings.py
+msgid "On: each new book’s own values are mapped right after import, and metadata fetched for any book (automatically or from Fetch metadata) arrives mapped. Each import that changes something is listed in History, where it can be undone."
+msgstr "Aan: de eigen waarden van elk nieuw boek worden direct na het importeren omgezet, en metadata die voor een boek wordt opgehaald (automatisch of via het ophalen van metadata) komt omgezet binnen. Elke import die iets wijzigt staat in de Geschiedenis, waar je hem ongedaan kunt maken."
+
+#: cps/spa_strings.py
+msgid "Only approved values"
+msgstr "Alleen goedgekeurde waarden"
+
+#: cps/spa_strings.py
+msgid "Only approved values: off. Values with no rule are kept."
+msgstr "Alleen goedgekeurde waarden: uit. Waarden zonder regel blijven behouden."
+
+#: cps/spa_strings.py
+msgid "Only approved values: on. Values that are not approved and have no rule are dropped in the preview below."
+msgstr "Alleen goedgekeurde waarden: aan. Waarden die niet zijn goedgekeurd en geen regel hebben, worden in het voorbeeld hieronder verwijderd."
+
+#: cps/spa_strings.py
+msgid "Only values not decided yet"
+msgstr "Alleen waarden waarover nog niet is besloten"
+
+#: cps/spa_strings.py
+msgid "Open Metadata clean-up"
+msgstr "Metadata opschonen openen"
+
+#: cps/spa_strings.py
+msgid "Publisher name"
+msgstr "Naam van uitgever"
+
+#: cps/spa_strings.py
+msgid "Publisher name cannot be empty"
+msgstr "De naam van de uitgever mag niet leeg zijn"
+
+#: cps/spa_strings.py
+msgid "Publisher not found"
+msgstr "Uitgever niet gevonden"
+
+#: cps/spa_strings.py
+msgid "Publisher renamed to {name}"
+msgstr "Uitgever hernoemd naar {name}"
+
+#: cps/spa_strings.py
+msgid "Publishers page edit"
+msgstr "Wijziging op de pagina Uitgevers"
+
+#: cps/spa_strings.py
+msgid "Publishers page: rule “{from}” → “{to}”"
+msgstr "Pagina Uitgevers: regel “{from}” → “{to}”"
+
+#: cps/spa_strings.py
+msgid "Removed {n} values from the approved list."
+msgstr "{n} waarden uit de goedgekeurde lijst verwijderd."
+
+#: cps/spa_strings.py
+msgid "Rename publisher {name}"
+msgstr "Uitgever {name} hernoemen"
+
+#: cps/spa_strings.py
+msgid "Renamed"
+msgstr "Hernoemd"
+
+#: cps/spa_strings.py
+msgid "Rule added: “{from}” becomes “{to}” when the clean-up rules are applied."
+msgstr "Regel toegevoegd: “{from}” wordt “{to}” wanneer de opschoonregels worden toegepast."
+
+#: cps/spa_strings.py
+msgid "Rule added: “{from}” is dropped when the clean-up rules are applied."
+msgstr "Regel toegevoegd: “{from}” wordt verwijderd wanneer de opschoonregels worden toegepast."
+
+#: cps/spa_strings.py
+msgid "Save publisher name"
+msgstr "Uitgeversnaam opslaan"
+
+#: cps/spa_strings.py
+msgid "Tags page edit"
+msgstr "Wijziging op de pagina Labels"
+
+#: cps/spa_strings.py
+msgid "Tags page: rule drops “{name}”"
+msgstr "Pagina Labels: regel verwijdert “{name}”"
+
+#: cps/spa_strings.py
+msgid "Tags page: rule “{from}” → “{to}”"
+msgstr "Pagina Labels: regel “{from}” → “{to}”"
+
+#: cps/spa_strings.py
+msgid "Unapprove"
+msgstr "Goedkeuring intrekken"
+
+#: cps/spa_strings.py
+msgid "“{name}” already exists on {count} book. Merge this publisher into it?"
+msgstr "“{name}” bestaat al bij {count} boek. Deze uitgever hiermee samenvoegen?"
+
+#: cps/spa_strings.py
+msgid "“{name}” already exists on {count} books. Merge this publisher into it?"
+msgstr "“{name}” bestaat al bij {count} boeken. Deze uitgever hiermee samenvoegen?"
+
 #~ msgid "title"
 #~ msgstr "titel"
 

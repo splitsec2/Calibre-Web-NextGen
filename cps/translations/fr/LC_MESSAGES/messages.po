@@ -21719,6 +21719,182 @@ msgstr "Domaine d’équipe Cloudflare Access"
 msgid "Set both to check the signed Cloudflare Access token on every header login; the header must match the email in that token. Leave both empty to trust the header as before. A wrong AUD tag refuses every header login, so keep an admin account with a local password."
 msgstr "Renseignez les deux champs pour vérifier le jeton Cloudflare Access signé à chaque connexion par en-tête ; l’en-tête doit correspondre à l’e-mail de ce jeton. Laissez les deux vides pour faire confiance à l’en-tête comme avant. Une étiquette AUD erronée refuse toute connexion par en-tête : gardez donc un compte administrateur avec un mot de passe local."
 
+#: cps/spa_strings.py
+msgid "(and {n} rules that pointed at it)"
+msgstr "(et {n} règles qui y renvoyaient)"
+
+#: cps/spa_strings.py
+msgid "A rename, merge or delete on the Tags page, or a rename or merge on the Publishers page, adds a rule here only when “Also add a rule” is ticked. Every edit made there is listed in History, where it can be undone."
+msgstr "Un renommage, une fusion ou une suppression sur la page Étiquettes, ou un renommage ou une fusion sur la page Éditeurs, n’ajoute une règle ici que si « Ajouter aussi une règle » est cochée. Chaque modification faite là-bas figure dans l’Historique, où elle peut être annulée."
+
+#: cps/spa_strings.py
+msgid "Also add a rule in Metadata clean-up"
+msgstr "Ajouter aussi une règle dans le nettoyage des métadonnées"
+
+#: cps/spa_strings.py
+msgid "Apply these rules to new books"
+msgstr "Appliquer ces règles aux nouveaux livres"
+
+#: cps/spa_strings.py
+msgid "Approve {n} shown"
+msgstr "Approuver les {n} affichées"
+
+#: cps/spa_strings.py
+msgid "Approved"
+msgstr "Approuvée"
+
+#: cps/spa_strings.py
+msgid "Approved values"
+msgstr "Valeurs approuvées"
+
+#: cps/spa_strings.py
+msgid "Approved {n} values."
+msgstr "{n} valeurs approuvées."
+
+#: cps/spa_strings.py
+msgid "At import"
+msgstr "À l’importation"
+
+#: cps/spa_strings.py
+msgid "Clean-up run"
+msgstr "Exécution du nettoyage"
+
+#: cps/spa_strings.py
+msgid "Could not rename publisher"
+msgstr "Impossible de renommer l’éditeur"
+
+#: cps/spa_strings.py
+msgid "Enter a valid publisher name"
+msgstr "Saisissez un nom d’éditeur valide"
+
+#: cps/spa_strings.py
+msgid "Every value is approved or has a rule."
+msgstr "Chaque valeur est approuvée ou couverte par une règle."
+
+#: cps/spa_strings.py
+msgid "New books"
+msgstr "Nouveaux livres"
+
+#: cps/spa_strings.py
+msgid "New books: off. New books keep their tags and publisher as they arrive."
+msgstr "Nouveaux livres : désactivé. Les nouveaux livres gardent leurs étiquettes et leur éditeur à leur arrivée."
+
+#: cps/spa_strings.py
+msgid "New books: on. The rules are applied to each new book at import and to fetched metadata."
+msgstr "Nouveaux livres : activé. Les règles sont appliquées à chaque nouveau livre à l’importation et aux métadonnées récupérées."
+
+#: cps/spa_strings.py
+msgid "Not approved"
+msgstr "Non approuvée"
+
+#: cps/spa_strings.py
+msgid "Off: new books keep their values as they arrive. The rules only change books when you apply them here."
+msgstr "Désactivé : les nouveaux livres gardent leurs valeurs à leur arrivée. Les règles ne modifient les livres que lorsque vous les appliquez ici."
+
+#: cps/spa_strings.py
+msgid "Off: values with no rule are kept as they are."
+msgstr "Désactivé : les valeurs sans règle sont conservées telles quelles."
+
+#: cps/spa_strings.py
+msgid "On: a value that is not approved and has no rule is dropped. A value is approved when you approve it below or a rule maps to it."
+msgstr "Activé : une valeur qui n’est pas approuvée et n’a pas de règle est supprimée. Une valeur est approuvée lorsque vous l’approuvez ci-dessous ou qu’une règle y mène."
+
+#: cps/spa_strings.py
+msgid "On: each new book’s own values are mapped right after import, and metadata fetched for any book (automatically or from Fetch metadata) arrives mapped. Each import that changes something is listed in History, where it can be undone."
+msgstr "Activé : les valeurs propres à chaque nouveau livre sont transformées juste après l’importation, et les métadonnées récupérées pour n’importe quel livre (automatiquement ou via la récupération des métadonnées) arrivent transformées. Chaque importation qui change quelque chose figure dans l’Historique, où elle peut être annulée."
+
+#: cps/spa_strings.py
+msgid "Only approved values"
+msgstr "Valeurs approuvées uniquement"
+
+#: cps/spa_strings.py
+msgid "Only approved values: off. Values with no rule are kept."
+msgstr "Valeurs approuvées uniquement : désactivé. Les valeurs sans règle sont conservées."
+
+#: cps/spa_strings.py
+msgid "Only approved values: on. Values that are not approved and have no rule are dropped in the preview below."
+msgstr "Valeurs approuvées uniquement : activé. Les valeurs non approuvées et sans règle sont supprimées dans l’aperçu ci-dessous."
+
+#: cps/spa_strings.py
+msgid "Only values not decided yet"
+msgstr "Seulement les valeurs pas encore décidées"
+
+#: cps/spa_strings.py
+msgid "Open Metadata clean-up"
+msgstr "Ouvrir le nettoyage des métadonnées"
+
+#: cps/spa_strings.py
+msgid "Publisher name"
+msgstr "Nom de l’éditeur"
+
+#: cps/spa_strings.py
+msgid "Publisher name cannot be empty"
+msgstr "Le nom de l’éditeur ne peut pas être vide"
+
+#: cps/spa_strings.py
+msgid "Publisher not found"
+msgstr "Éditeur introuvable"
+
+#: cps/spa_strings.py
+msgid "Publisher renamed to {name}"
+msgstr "Éditeur renommé en {name}"
+
+#: cps/spa_strings.py
+msgid "Publishers page edit"
+msgstr "Modification de la page Éditeurs"
+
+#: cps/spa_strings.py
+msgid "Publishers page: rule “{from}” → “{to}”"
+msgstr "Page Éditeurs : règle « {from} » → « {to} »"
+
+#: cps/spa_strings.py
+msgid "Removed {n} values from the approved list."
+msgstr "{n} valeurs retirées de la liste approuvée."
+
+#: cps/spa_strings.py
+msgid "Rename publisher {name}"
+msgstr "Renommer l’éditeur {name}"
+
+#: cps/spa_strings.py
+msgid "Renamed"
+msgstr "Renommé"
+
+#: cps/spa_strings.py
+msgid "Rule added: “{from}” becomes “{to}” when the clean-up rules are applied."
+msgstr "Règle ajoutée : « {from} » devient « {to} » lorsque les règles de nettoyage sont appliquées."
+
+#: cps/spa_strings.py
+msgid "Rule added: “{from}” is dropped when the clean-up rules are applied."
+msgstr "Règle ajoutée : « {from} » est supprimée lorsque les règles de nettoyage sont appliquées."
+
+#: cps/spa_strings.py
+msgid "Save publisher name"
+msgstr "Enregistrer le nom de l’éditeur"
+
+#: cps/spa_strings.py
+msgid "Tags page edit"
+msgstr "Modification de la page Étiquettes"
+
+#: cps/spa_strings.py
+msgid "Tags page: rule drops “{name}”"
+msgstr "Page Étiquettes : la règle supprime « {name} »"
+
+#: cps/spa_strings.py
+msgid "Tags page: rule “{from}” → “{to}”"
+msgstr "Page Étiquettes : règle « {from} » → « {to} »"
+
+#: cps/spa_strings.py
+msgid "Unapprove"
+msgstr "Retirer l’approbation"
+
+#: cps/spa_strings.py
+msgid "“{name}” already exists on {count} book. Merge this publisher into it?"
+msgstr "« {name} » existe déjà sur {count} livre. Fusionner cet éditeur avec lui ?"
+
+#: cps/spa_strings.py
+msgid "“{name}” already exists on {count} books. Merge this publisher into it?"
+msgstr "« {name} » existe déjà sur {count} livres. Fusionner cet éditeur avec lui ?"
+
 #~ msgid "title"
 #~ msgstr "titre"
 
