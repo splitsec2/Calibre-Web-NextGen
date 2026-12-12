@@ -7,7 +7,7 @@ import cps.api.browse as browse
 import cps.api.value_maps as routes
 from cps import db, ub
 from tests.unit.test_tags_page_rules import ADMIN, EDITOR, page  # noqa: F401
-from tests.unit.value_map_world import app, app_db, library  # noqa: F401
+from tests.unit.value_map_world import app_db, library  # noqa: F401
 
 pytestmark = pytest.mark.unit
 

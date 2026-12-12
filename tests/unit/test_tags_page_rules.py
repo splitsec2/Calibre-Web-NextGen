@@ -15,7 +15,7 @@ import pytest
 import cps.api.browse as browse
 import cps.api.value_maps as routes
 from cps import db, ub
-from tests.unit.value_map_world import app, app_db, library  # noqa: F401
+from tests.unit.value_map_world import app_db, library  # noqa: F401
 
 pytestmark = pytest.mark.unit
 
@@ -26,7 +26,7 @@ EDITOR = SimpleNamespace(is_authenticated=True, is_anonymous=False, id=2,
 
 
 @pytest.fixture
-def page(app, library, app_db):  # noqa: F811
+def page(babel_request_app, library, app_db):  # noqa: F811
     """``page(route, *args, user=ADMIN, method="POST", json=None, query="")`` -> (status, body)."""
 
     def run(route, *args, user=ADMIN, method="POST", json=None, query=""):
@@ -40,7 +40,7 @@ def page(app, library, app_db):  # noqa: F811
               patch.object(routes, "_files_rewritten", lambda: True),
               patch.object(browse.helper, "mark_book_modified"),
               patch.object(browse.helper, "log_metadata_change")):
-            with app.test_request_context(f"/x{query}", method=method, json=json):
+            with babel_request_app.test_request_context(f"/x{query}", method=method, json=json):
                 response = route.__wrapped__(*args)
         if isinstance(response, tuple):
             response, status = response
