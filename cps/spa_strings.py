@@ -559,6 +559,46 @@ _("Library refresh failed")
 
 
 # ---- Restored anchors (regression guard) --------------------------------
+# Metadata clean-up follow-ups carried on this fork; kept apart from the
+# generated block so the two never conflict.
+_("(and {n} rules that pointed at it)")
+_("A rename, merge or delete on the Tags page, or a rename or merge on the Publishers page, adds a rule here only when “Also add a rule” is ticked. Every edit made there is listed in History, where it can be undone.")
+_("Also add a rule in Metadata clean-up")
+_("Approve {n} shown")
+_("Approved")
+_("Approved values")
+_("Approved {n} values.")
+_("Clean-up run")
+_("Could not rename publisher")
+_("Enter a valid publisher name")
+_("Every value is approved or has a rule.")
+_("Not approved")
+_("Off: values with no rule are kept as they are.")
+_("On: a value that is not approved and has no rule is dropped. A value is approved when you approve it below or a rule maps to it.")
+_("Only approved values")
+_("Only approved values: off. Values with no rule are kept.")
+_("Only approved values: on. Values that are not approved and have no rule are dropped in the preview below.")
+_("Only values not decided yet")
+_("Open Metadata clean-up")
+_("Publisher name")
+_("Publisher name cannot be empty")
+_("Publisher not found")
+_("Publisher renamed to {name}")
+_("Publishers page edit")
+_("Publishers page: rule “{from}” → “{to}”")
+_("Removed {n} values from the approved list.")
+_("Rename publisher {name}")
+_("Renamed")
+_("Rule added: “{from}” becomes “{to}” when the clean-up rules are applied.")
+_("Rule added: “{from}” is dropped when the clean-up rules are applied.")
+_("Save publisher name")
+_("Tags page edit")
+_("Tags page: rule drops “{name}”")
+_("Tags page: rule “{from}” → “{to}”")
+_("Unapprove")
+_("“{name}” already exists on {count} book. Merge this publisher into it?")
+_("“{name}” already exists on {count} books. Merge this publisher into it?")
+
 # `extract_spa_strings.py --write` regenerates the AUTOGEN block below from
 # what its parser can see in the frontend. Strings it cannot see statically
 # — dynamic keys, values built at runtime — were previously anchored inside
