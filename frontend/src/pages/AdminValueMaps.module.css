@@ -107,7 +107,9 @@
   padding: var(--sp-1) var(--sp-3); border-bottom: 1px solid var(--border); font-size: var(--fs-sm);
 }
 .value:last-child { border-bottom: 0; }
-.valueName { display: inline-flex; align-items: center; gap: var(--sp-1); min-width: 0; overflow-wrap: anywhere; }
+.pageNote { margin: 0 0 var(--sp-4); max-width: 70ch; color: var(--text-muted); font-size: var(--fs-sm); }
+.nameAndStatus { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); min-width: 0; }
+.valueName { min-width: 0; overflow-wrap: anywhere; }
 .covered { color: var(--success); flex: none; }
 .valueActions { display: inline-flex; gap: var(--sp-3); justify-content: flex-end; }
 /* Value status: the Account-page state-pill idiom, tint carries the tone. */
@@ -143,6 +145,9 @@
 @media (max-width: 600px) {
   .rule { grid-template-columns: minmax(0, 1fr) auto; }
   .rule .arrow { display: none; }
+  .value { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  .valueActions { grid-column: 1 / -1; justify-content: flex-start; }
+  .valueActions .linkButton { min-height: 32px; }
   .primary, .secondary { flex: 1 1 auto; }
   .diff { margin-left: 0; }
 }

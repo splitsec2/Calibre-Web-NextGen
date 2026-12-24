@@ -40,10 +40,10 @@ test('an admin rename adds a rule only when the box is ticked, and says which', 
   await expect(box).toBeVisible();
   await expect(box).not.toBeChecked();
   await box.check();
-  await page.getByLabel('Tag name').fill('Thriller');
+  await page.getByRole('textbox', { name: 'Tag name' }).fill('Thriller');
   await page.getByRole('button', { name: 'Save tag name' }).click();
 
-  expect(sent.rename).toEqual({ name: 'Thriller', add_rule: true });
+  await expect.poll(() => sent.rename).toEqual({ name: 'Thriller', add_rule: true });
   await expect(page.getByText('Rule added: “Fiction / Thrillers” becomes “Thriller” when the clean-up rules are applied.'))
     .toBeVisible();
   await expect(page.getByRole('link', { name: 'Open Metadata clean-up' })).toHaveAttribute('href', /admin\/metadata-cleanup/);
@@ -68,7 +68,7 @@ test('a delete with the box left unticked sends no rule', async ({ page }) => {
 
 test('the Publishers page renames with the same box and offers no delete', async ({ page }) => {
   let sent: unknown;
-  await page.route(/\/api\/v1\/publishers$/, (route) => route.fulfill({ json: { items: [
+  await page.route(/\/api\/v1\/publishers(\?.*)?$/, (route) => route.fulfill({ json: { items: [
     { id: 201, name: 'Penguin Books Ltd', count: 4 },
   ] } }));
   await page.route(/\/api\/v1\/publishers\/201$/, async (route) => {
@@ -79,9 +79,9 @@ test('the Publishers page renames with the same box and offers no delete', async
   await expect(page.getByRole('button', { name: /Delete publisher/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Rename publisher Penguin Books Ltd' }).click();
   await page.getByLabel('Also add a rule in Metadata clean-up').check();
-  await page.getByLabel('Publisher name').fill('Penguin');
+  await page.getByRole('textbox', { name: 'Publisher name' }).fill('Penguin');
   await page.getByRole('button', { name: 'Save publisher name' }).click();
-  expect(sent).toEqual({ name: 'Penguin', add_rule: true });
+  await expect.poll(() => sent).toEqual({ name: 'Penguin', add_rule: true });
   await expect(page.getByText('Rule added: “Penguin Books Ltd” becomes “Penguin” when the clean-up rules are applied.'))
     .toBeVisible();
 });

@@ -436,8 +436,8 @@ function FieldPanel({ field }: { field: Field }) {
           <ul className={styles.values} role="list">
             {values.map((value) => (
               <li key={value.name} className={styles.value}>
-                <span className={styles.valueName}>
-                  {value.name}
+                <span className={styles.nameAndStatus}>
+                  <span className={styles.valueName}>{value.name}</span>
                   <span className={styles[`status_${value.status}`]}>{
                     value.status === 'approved' ? t('Approved')
                       : value.status === 'renamed' ? t('Renamed')
@@ -586,7 +586,7 @@ export function AdminValueMaps() {
     <PageLayout width="text" title={t('Metadata clean-up')} icon={PAGE_ICONS.metadataCleanup}
       back={{ href: '/admin', label: t('Admin') }}
       hint={t('One map per field. A rule turns a value into another (rename), several (split) or none (drop), matching regardless of case and accents. Books already in the library only change when you apply the preview.')}>
-      <p className={styles.intro}>
+      <p className={styles.pageNote}>
         {t('A rename, merge or delete on the Tags page, or a rename or merge on the Publishers page, adds a rule here only when “Also add a rule” is ticked. Every edit made there is listed in History, where it can be undone.')}
       </p>
       <div className={styles.tabs} role="tablist" aria-label={t('Field')} onKeyDown={onTabKeyDown}>
