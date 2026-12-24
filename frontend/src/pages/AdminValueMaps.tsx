@@ -436,8 +436,8 @@ function FieldPanel({ field }: { field: Field }) {
           <ul className={styles.values} role="list">
             {values.map((value) => (
               <li key={value.name} className={styles.value}>
-                <span className={styles.valueName}>
-                  {value.name}
+                <span className={styles.nameAndStatus}>
+                  <span className={styles.valueName}>{value.name}</span>
                   <span className={styles[`status_${value.status}`]}>{
                     value.status === 'approved' ? t('Approved')
                       : value.status === 'renamed' ? t('Renamed')
