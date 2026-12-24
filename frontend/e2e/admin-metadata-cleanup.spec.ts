@@ -154,6 +154,8 @@ test('a rule is saved, previewed, applied and undone', async ({ page }) => {
   expect(sent.undone).toBeNull();
   await expect(page.getByText('Undone', { exact: true })).toBeVisible();
 
+  // From the top: a control half under the sticky header reads as too small to tap.
+  await page.evaluate(() => window.scrollTo(0, 0));
   for (const theme of ['light', 'dark'] as const) {
     await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme);
     await assertNoSeriousAxeViolations(page);
@@ -176,12 +178,14 @@ test('values can be approved, and the only-approved switch is sent as set', asyn
     await route.fulfill({ json: state });
   });
   await page.goto('/app/admin/metadata-cleanup');
-  await page.locator('[class*="value"]').filter({ hasText: 'Dragons' }).getByRole('button', { name: 'Approve' }).click();
-  expect(sent.approve).toEqual({ names: ['Dragons'] });
+  await page.getByRole('listitem').filter({ hasText: 'Dragons' }).getByRole('button', { name: 'Approve', exact: true }).click();
+  await expect.poll(() => sent.approve).toEqual({ names: ['Dragons'] });
   await expect(page.getByText('Approved 1 values.')).toBeVisible();
   // Dragons is decided now, so the default "not decided yet" list no longer shows it.
   await expect(page.locator('[class*="valueName"]').filter({ hasText: 'Dragons' })).toHaveCount(0);
-  await page.getByLabel('Only approved values').check();
-  expect(sent.settings).toEqual({ approved_only: true });
+  // The switch follows the saved state, so it turns on once the server answers.
+  await page.getByLabel('Only approved values').click();
+  await expect(page.getByLabel('Only approved values')).toBeChecked();
+  await expect.poll(() => sent.settings).toEqual({ approved_only: true });
   await expect(page.getByText(/^On: a value that is not approved/)).toBeVisible();
 });

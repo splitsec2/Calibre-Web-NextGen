@@ -79,3 +79,11 @@ def test_the_approval_routes_are_admin_only_and_validated(call):
     assert call(routes.value_map_settings, "tags", user=READER, method="PUT", json={"approved_only": True})[0] == 403
     assert call(routes.value_map_approve, "tags", method="POST", json={"names": [""]})[0] == 400
     assert call(routes.value_map_settings, "tags", method="PUT", json={"approved_only": "yes"})[0] == 400
+
+def test_an_imported_book_keeps_only_approved_tags_when_that_is_on(library, app_db):  # noqa: F811
+    # No rename or drop rule is stored: the switch alone must be enough.
+    con = library.connection().connection.driver_connection
+    vm.set_approved_only(app_db, "tags", True, 1)
+    assert vm.tidy_new_books(con, "tags", [3], {vm.NEW_VALUES_SETTING: "off"}, app_db) == []
+    assert vm.tidy_new_books(con, "tags", [3], {}, app_db) == [3]
+    assert con.execute("SELECT COUNT(*) FROM books_tags_link WHERE book = 3").fetchone() == (0,)
