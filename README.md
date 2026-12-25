@@ -12,25 +12,30 @@ until upstream merges or declines it.
 
 ### In the image
 
-My server runs `cleanup-v4.1.74-1`, built from branch `preview/value-map-v4.1.74`: v4.1.74 with every
+My server runs `cleanup-v4.1.96-1`, built from branch `preview/value-map-v4.1.96`: v4.1.96 with every
 change in this table.
 
 | Change | Origin |
 |---|---|
-| Optional Cloudflare Access JWT check on reverse-proxy header login. With a team domain and an AUD set in Admin > Security, a request that only carries the email header is refused and the signed `Cf-Access-Jwt-Assertion` is verified instead. Off until both fields are set | This fork, open upstream as issue [#2480](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2480). Branch `feat/verify-cloudflare-access-jwt`, waiting on the maintainer's decision about the PyJWT dependency |
-| The rest of the metadata clean-up page, on top of the tag map upstream merged as #2668. A rename, merge or delete on the Tags or Publishers page adds a rule only when an admin ticks "Also add a rule", and every page edit can be undone from History. Publishers get the same map, rename and merge. Values can be approved, with an "Only approved values" switch. A per-field "Apply these rules to new books" switch, off by default, maps values at import and on metadata fetch, and logs which rule changed which value | This fork, not sent yet. The maintainer asked for it one PR at a time on top of #2668 (the Tags page box, publishers, approved values, then new books), and the plan is agreed in [Discussion #2481](https://github.com/new-usemame/Calibre-Web-NextGen/discussions/2481) for [#2438](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2438) |
+| An "Also add a rule" box on the Tags page. A rename, merge or delete adds a clean-up rule only when an admin ticks it, and every page edit can be undone from History | This fork, open upstream as [#3357](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3357) |
+| Publishers in Metadata clean-up: the same rules, preview and undo as tags, and rename and merge on the Publishers page | This fork, not sent yet. It goes up once #3357 is merged |
+| Approved values: mark the tags and publishers you want to keep, with an "Only approved values" switch, off by default | This fork, not sent yet. Upstream has since added its own "leave out unknown tags" setting for new books, so I will ask first |
 | A manual amd64 image build to GHCR (`fork-image.yml`) | This fork. Fork only |
+
+The maintainer asked for the clean-up changes one PR at a time, and the plan is agreed in
+[Discussion #2481](https://github.com/new-usemame/Calibre-Web-NextGen/discussions/2481) for
+[#2438](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2438). Applying the rules to new
+books was the last step. Upstream shipped its own version for tags in v4.1.85, so mine is gone.
 
 ### Not sent yet
 
 | Change | Origin |
 |---|---|
-| The New UI's Change password refuses an account created by reverse proxy login, because it has no password to confirm. Reported as [#2572](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2572), the fix is not written | This fork, upstream candidate |
 | In-book validation during ingest (checks the file's own title against the match before applying it) | Sent to Calibre-Web-Automated as [#1592](https://github.com/crocodilestick/calibre-web-automated/pull/1592), not ported to NextGen |
 
 ## Upstream first
 
-Anything that is not specific to this household goes upstream and does not live here. Fifteen
+Anything that is not specific to this household goes upstream and does not live here. Sixteen
 changes have merged so far. The first nine were adopted onto the project's own branch with
 credit, so each one landed under a new PR number and my original PR was closed. Since then the
 maintainer has merged my PRs directly.
@@ -73,23 +78,24 @@ Merged:
 - [#2691](https://github.com/new-usemame/Calibre-Web-NextGen/pull/2691) Wikidata as a metadata
   provider for series and series order. It is opt-in upstream, so the series fill asks it only when
   it is in the provider order, and I dropped the fork's change that always asked it. In v4.1.72
+- [#3324](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3324) an optional check of the
+  Cloudflare Access JWT on reverse proxy header login (issue #2480). In v4.1.95
 
 Open:
 
-- [#2480](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2480) Cloudflare Access JWT check (issue)
-- [#2572](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2572) New UI password for proxy-created accounts (issue)
+- [#3357](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3357) the Tags page box, with undo (PR)
+- [#2572](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2572) New UI password for proxy-created
+  accounts (issue). The maintainer fixed it in v4.1.87 and it is waiting on me to confirm
 
-The JWT check stays in the fork until upstream ships it or an equivalent. The rest of the
-clean-up page follows #2668 one PR at a time, and each piece leaves the image when a release I
-run carries it.
+The rest of the clean-up page follows one PR at a time, and each piece leaves the image when a
+release I run carries it.
 
 ## How it is maintained
 
 `main` is upstream's `main` plus the image workflow and this README, merged forward from
 time to time. The image is built from a branch named for what it carries by running the workflow
-by hand. `fork/live-v4.1.74` is v4.1.74 with the JWT check, and `preview/value-map-v4.1.74` adds the
-rest of the clean-up page on top of it (the `v4.1.64`, `v4.1.55`, `v4.1.54`, `v4.1.51` and `v4.1.47`
-branches are what ran before):
+by hand. `preview/value-map-v4.1.96` is v4.1.96 with the clean-up changes on top (the older
+`preview/value-map-*` and `fork/live-*` branches are what ran before):
 
 ```bash
 gh workflow run fork-image.yml -R splitsec2/Calibre-Web-NextGen -f ref=<branch> -f tag=<tag>
@@ -97,10 +103,9 @@ gh workflow run fork-image.yml -R splitsec2/Calibre-Web-NextGen -f ref=<branch> 
 
 Images are `ghcr.io/splitsec2/calibre-web-nextgen:<tag>`, and I pin them by tag and digest.
 To roll back, point the compose file at the upstream image of the same version
-(`ghcr.io/new-usemame/calibre-web-nextgen:v4.1.74`). The library is untouched. The JWT check adds two settings columns to `app.db`
-(`config_reverse_proxy_access_team_domain` and `config_reverse_proxy_access_aud`), and the
-clean-up page adds two tables to the three upstream has (`metadata_value_field` and
-`metadata_rule_change`), which upstream ignores.
+(`ghcr.io/new-usemame/calibre-web-nextgen:v4.1.96`). The library is untouched. The clean-up changes
+add two tables to `app.db` (`metadata_value_field` and `metadata_rule_change`), which upstream
+ignores.
 
 When one of the PRs above merges or is declined, this section and the tables are updated in
 the same change.
