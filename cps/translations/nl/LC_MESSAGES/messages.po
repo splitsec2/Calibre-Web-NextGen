@@ -22779,6 +22779,67 @@ msgstr "“{name}” bestaat al bij {count} boek. Deze uitgever hiermee samenvoe
 #: cps/spa_strings.py
 msgid "“{name}” already exists on {count} books. Merge this publisher into it?"
 msgstr "“{name}” bestaat al bij {count} boeken. Deze uitgever hiermee samenvoegen?"
+
+#: cps/spa_strings.py
+msgid "Approve {n} shown"
+msgstr "Keur de {n} getoonde goed"
+
+#: cps/spa_strings.py
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+#: cps/spa_strings.py
+msgid "Approved values"
+msgstr "Goedgekeurde waarden"
+
+#: cps/spa_strings.py
+msgid "Approved {n} values."
+msgstr "{n} waarden goedgekeurd."
+
+#: cps/spa_strings.py
+msgid "Every value is approved or has a rule."
+msgstr "Elke waarde is goedgekeurd of heeft een regel."
+
+#: cps/spa_strings.py
+msgid "Not approved"
+msgstr "Niet goedgekeurd"
+
+#: cps/spa_strings.py
+msgid "Off: values with no rule are kept as they are."
+msgstr "Uit: waarden zonder regel blijven zoals ze zijn."
+
+#: cps/spa_strings.py
+msgid "On: a value that is not approved and has no rule is dropped. A value is approved when you approve it below or a rule maps to it."
+msgstr "Aan: een waarde die niet is goedgekeurd en geen regel heeft, wordt verwijderd. Een waarde is goedgekeurd als je haar hieronder goedkeurt of een regel ernaar verwijst."
+
+#: cps/spa_strings.py
+msgid "Only approved values"
+msgstr "Alleen goedgekeurde waarden"
+
+#: cps/spa_strings.py
+msgid "Only approved values: off. Values with no rule are kept."
+msgstr "Alleen goedgekeurde waarden: uit. Waarden zonder regel blijven behouden."
+
+#: cps/spa_strings.py
+msgid "Only approved values: on. Values that are not approved and have no rule are dropped in the preview below."
+msgstr "Alleen goedgekeurde waarden: aan. Waarden die niet zijn goedgekeurd en geen regel hebben, worden in het voorbeeld hieronder verwijderd."
+
+#: cps/spa_strings.py
+msgid "Only values not decided yet"
+msgstr "Alleen waarden waarover nog niet is besloten"
+
+#: cps/spa_strings.py
+msgid "Removed {n} values from the approved list."
+msgstr "{n} waarden uit de goedgekeurde lijst verwijderd."
+
+#: cps/spa_strings.py
+msgid "Renamed"
+msgstr "Hernoemd"
+
+#: cps/spa_strings.py
+msgid "Unapprove"
+msgstr "Goedkeuring intrekken"
+
 #~ msgid "Kobo two-way annotation sync"
 #~ msgstr "Kobo-annotaties in twee richtingen synchroniseren"
 

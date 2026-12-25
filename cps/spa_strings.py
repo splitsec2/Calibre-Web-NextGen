@@ -582,6 +582,23 @@ _("Tags page: rule “{from}” → “{to}”")
 _("“{name}” already exists on {count} book. Merge this publisher into it?")
 _("“{name}” already exists on {count} books. Merge this publisher into it?")
 
+# ---- Metadata clean-up: approved values ----------------------------------
+_("Approve {n} shown")
+_("Approved")
+_("Approved values")
+_("Approved {n} values.")
+_("Every value is approved or has a rule.")
+_("Not approved")
+_("Off: values with no rule are kept as they are.")
+_("On: a value that is not approved and has no rule is dropped. A value is approved when you approve it below or a rule maps to it.")
+_("Only approved values")
+_("Only approved values: off. Values with no rule are kept.")
+_("Only approved values: on. Values that are not approved and have no rule are dropped in the preview below.")
+_("Only values not decided yet")
+_("Removed {n} values from the approved list.")
+_("Renamed")
+_("Unapprove")
+
 
 # ---- Restored anchors (regression guard) --------------------------------
 # `extract_spa_strings.py --write` regenerates the AUTOGEN block below from

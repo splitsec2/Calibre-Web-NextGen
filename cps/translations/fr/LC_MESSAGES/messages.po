@@ -23573,6 +23573,67 @@ msgstr "« {name} » existe déjà sur {count} livre. Fusionner cet éditeur a
 #: cps/spa_strings.py
 msgid "“{name}” already exists on {count} books. Merge this publisher into it?"
 msgstr "« {name} » existe déjà sur {count} livres. Fusionner cet éditeur avec lui ?"
+
+#: cps/spa_strings.py
+msgid "Approve {n} shown"
+msgstr "Approuver les {n} affichées"
+
+#: cps/spa_strings.py
+msgid "Approved"
+msgstr "Approuvée"
+
+#: cps/spa_strings.py
+msgid "Approved values"
+msgstr "Valeurs approuvées"
+
+#: cps/spa_strings.py
+msgid "Approved {n} values."
+msgstr "{n} valeurs approuvées."
+
+#: cps/spa_strings.py
+msgid "Every value is approved or has a rule."
+msgstr "Chaque valeur est approuvée ou couverte par une règle."
+
+#: cps/spa_strings.py
+msgid "Not approved"
+msgstr "Non approuvée"
+
+#: cps/spa_strings.py
+msgid "Off: values with no rule are kept as they are."
+msgstr "Désactivé : les valeurs sans règle sont conservées telles quelles."
+
+#: cps/spa_strings.py
+msgid "On: a value that is not approved and has no rule is dropped. A value is approved when you approve it below or a rule maps to it."
+msgstr "Activé : une valeur qui n’est pas approuvée et n’a pas de règle est supprimée. Une valeur est approuvée lorsque vous l’approuvez ci-dessous ou qu’une règle y mène."
+
+#: cps/spa_strings.py
+msgid "Only approved values"
+msgstr "Valeurs approuvées uniquement"
+
+#: cps/spa_strings.py
+msgid "Only approved values: off. Values with no rule are kept."
+msgstr "Valeurs approuvées uniquement : désactivé. Les valeurs sans règle sont conservées."
+
+#: cps/spa_strings.py
+msgid "Only approved values: on. Values that are not approved and have no rule are dropped in the preview below."
+msgstr "Valeurs approuvées uniquement : activé. Les valeurs non approuvées et sans règle sont supprimées dans l’aperçu ci-dessous."
+
+#: cps/spa_strings.py
+msgid "Only values not decided yet"
+msgstr "Seulement les valeurs pas encore décidées"
+
+#: cps/spa_strings.py
+msgid "Removed {n} values from the approved list."
+msgstr "{n} valeurs retirées de la liste approuvée."
+
+#: cps/spa_strings.py
+msgid "Renamed"
+msgstr "Renommé"
+
+#: cps/spa_strings.py
+msgid "Unapprove"
+msgstr "Retirer l’approbation"
+
 #~ msgid "Kobo two-way annotation sync"
 #~ msgstr "Synchronisation bidirectionnelle des annotations Kobo"
 
