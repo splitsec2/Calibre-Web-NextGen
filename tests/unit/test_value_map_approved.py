@@ -9,7 +9,7 @@ import pytest
 
 import cps.api.value_maps as routes
 from cps.services import value_map as vm
-from tests.unit.value_map_world import READER, app, app_db, call, library  # noqa: F401
+from tests.unit.value_map_world import READER, app_db, call, library  # noqa: F401
 
 pytestmark = pytest.mark.unit
 
