@@ -12,13 +12,12 @@ until upstream merges or declines it.
 
 ### In the image
 
-My server runs `cleanup-v4.1.96-1`, built from branch `preview/value-map-v4.1.96`: v4.1.96 with every
+My server runs `cleanup-v4.1.129-1`, built from branch `preview/value-map-v4.1.129`: v4.1.129 with every
 change in this table.
 
 | Change | Origin |
 |---|---|
-| An "Also add a rule" box on the Tags page. A rename, merge or delete adds a clean-up rule only when an admin ticks it, and every page edit can be undone from History | This fork, open upstream as [#3357](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3357) |
-| Publishers in Metadata clean-up: the same rules, preview and undo as tags, and rename and merge on the Publishers page | This fork, not sent yet. It goes up once #3357 is merged |
+| Publishers in Metadata clean-up: the same rules, preview and undo as tags, and rename and merge on the Publishers page | This fork, open upstream as [#3484](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3484). Its last commit (faster Undo, and merging into a name with an accent) is not in the image yet |
 | Approved values: mark the tags and publishers you want to keep, with an "Only approved values" switch, off by default | This fork, not sent yet. Upstream has since added its own "leave out unknown tags" setting for new books, so I will ask first |
 | A manual amd64 image build to GHCR (`fork-image.yml`) | This fork. Fork only |
 
@@ -35,7 +34,7 @@ books was the last step. Upstream shipped its own version for tags in v4.1.85, s
 
 ## Upstream first
 
-Anything that is not specific to this household goes upstream and does not live here. Sixteen
+Anything that is not specific to this household goes upstream and does not live here. Seventeen
 changes have merged so far. The first nine were adopted onto the project's own branch with
 credit, so each one landed under a new PR number and my original PR was closed. Since then the
 maintainer has merged my PRs directly.
@@ -80,10 +79,12 @@ Merged:
   it is in the provider order, and I dropped the fork's change that always asked it. In v4.1.72
 - [#3324](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3324) an optional check of the
   Cloudflare Access JWT on reverse proxy header login (issue #2480). In v4.1.95
+- [#3357](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3357) an "Also add a rule" box on
+  the Tags page, and undo for every edit made there (issue #2438). In v4.1.98
 
 Open:
 
-- [#3357](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3357) the Tags page box, with undo (PR)
+- [#3484](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3484) publishers in Metadata clean-up (PR)
 - [#2572](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2572) New UI password for proxy-created
   accounts (issue). The maintainer fixed it in v4.1.87 and it is waiting on me to confirm
 
@@ -94,7 +95,7 @@ release I run carries it.
 
 `main` is upstream's `main` plus the image workflow and this README, merged forward from
 time to time. The image is built from a branch named for what it carries by running the workflow
-by hand. `preview/value-map-v4.1.96` is v4.1.96 with the clean-up changes on top (the older
+by hand. `preview/value-map-v4.1.129` is v4.1.129 with the clean-up changes on top (the older
 `preview/value-map-*` and `fork/live-*` branches are what ran before):
 
 ```bash
@@ -103,9 +104,8 @@ gh workflow run fork-image.yml -R splitsec2/Calibre-Web-NextGen -f ref=<branch> 
 
 Images are `ghcr.io/splitsec2/calibre-web-nextgen:<tag>`, and I pin them by tag and digest.
 To roll back, point the compose file at the upstream image of the same version
-(`ghcr.io/new-usemame/calibre-web-nextgen:v4.1.96`). The library is untouched. The clean-up changes
-add two tables to `app.db` (`metadata_value_field` and `metadata_rule_change`), which upstream
-ignores.
+(`ghcr.io/new-usemame/calibre-web-nextgen:v4.1.129`). The library is untouched. The clean-up changes
+add one table to `app.db` (`metadata_value_field`), which upstream ignores.
 
 When one of the PRs above merges or is declined, this section and the tables are updated in
 the same change.
