@@ -17,7 +17,7 @@ change in this table.
 
 | Change | Origin |
 |---|---|
-| Publishers in Metadata clean-up: the same rules, preview and undo as tags, and rename and merge on the Publishers page | This fork, open upstream as [#3484](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3484). Its last commit (faster Undo, and merging into a name with an accent) is not in the image yet |
+| Publishers in Metadata clean-up: the same rules, preview and undo as tags, and rename and merge on the Publishers page | This fork, merged upstream as [#3484](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3484), in no release yet. Its last commit (faster Undo, and merging into a name with an accent) is not in the image yet |
 | Approved values: mark the tags and publishers you want to keep, with an "Only approved values" switch, off by default | This fork, not sent yet. Upstream has since added its own "leave out unknown tags" setting for new books, so I will ask first |
 | A manual amd64 image build to GHCR (`fork-image.yml`) | This fork. Fork only |
 
@@ -34,7 +34,7 @@ books was the last step. Upstream shipped its own version for tags in v4.1.85, s
 
 ## Upstream first
 
-Anything that is not specific to this household goes upstream and does not live here. Seventeen
+Anything that is not specific to this household goes upstream and does not live here. Eighteen
 changes have merged so far. The first nine were adopted onto the project's own branch with
 credit, so each one landed under a new PR number and my original PR was closed. Since then the
 maintainer has merged my PRs directly.
@@ -81,10 +81,15 @@ Merged:
   Cloudflare Access JWT on reverse proxy header login (issue #2480). In v4.1.95
 - [#3357](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3357) an "Also add a rule" box on
   the Tags page, and undo for every edit made there (issue #2438). In v4.1.98
+- [#3484](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3484) publishers in Metadata clean-up,
+  with rename and merge on the Publishers page (issue #2438). In no release yet
 
 Open:
 
-- [#3484](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3484) publishers in Metadata clean-up (PR)
+- [#3487](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3487) books are read back in batches after a
+  rename, merge or delete (PR). Not in the image yet
+- [#3488](https://github.com/new-usemame/Calibre-Web-NextGen/pull/3488) publisher clean-up rules on new
+  books and fetched metadata (PR, issue #2438). Not in the image yet
 - [#2572](https://github.com/new-usemame/Calibre-Web-NextGen/issues/2572) New UI password for proxy-created
   accounts (issue). The maintainer fixed it in v4.1.87 and it is waiting on me to confirm
 
